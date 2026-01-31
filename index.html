@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Domination Basics - Secrets of the Alpha Male</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'impact': ['Impact', '"Arial Black"', 'sans-serif'],
+                        'mono': ['Consolas', 'Monaco', 'monospace'],
+                    },
+                    colors: {
+                        zinc: {
+                            850: '#1f1f22',
+                            950: '#09090b', 
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@700&display=swap');
+        
+        * {
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        .heading-impact {
+            font-family: 'Bebas Neue', 'Impact', 'Arial Black', sans-serif;
+            letter-spacing: 0.02em;
+        }
+        
+        .animate-fade-in {
+            animation: fadeIn 0.6s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .grain-overlay {
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.05'/%3E%3C/svg%3E");
+            pointer-events: none;
+        }
+        
+        .hover-lift {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 40px -10px rgba(220, 38, 38, 0.3);
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #09090b; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3f3f46; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #52525b; 
+        }
+    </style>
+</head>
+<body class="bg-zinc-950 text-zinc-100 min-h-screen">
+    <!-- Background Effects -->
+    <div class="fixed inset-0 bg-gradient-to-br from-zinc-950 via-red-950/10 to-zinc-950 pointer-events-none"></div>
+    <div class="fixed inset-0 grain-overlay"></div>
+    
+    <div id="app" class="relative z-10"></div>
+
+    <script type="module">
+        import React from 'https://esm.sh/react@18.2.0';
+        import { createRoot } from 'https://esm.sh/react-dom@18.2.0/client';
+        
+        const { useState, useEffect, useMemo } = React;
+
+        // --- ICONS ---
+        const Crown = ({ className }) => React.createElement("svg", { className, fill: "none", stroke: "currentColor", viewBox: "0 0 24 24" }, React.createElement("path", { strokeLinecap: "round", strokeLinejoin: "round", strokeWidth: 2.5, d: "M12 3l2 8h8l-7 5 2 8-5-4-5 4 2-8-7-5h8l2-8z" }));
+        const Users = ({ className }) => React.createElement("svg", { className, fill: "none", stroke: "currentColor", viewBox: "0 0 24 24" }, React.createElement("path", { strokeLinecap: "round", strokeLinejoin: "round", strokeWidth: 2, d: "M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" }));
+        const Briefcase = ({ className }) => React.createElement("svg", { className, fill: "none", stroke: "currentColor", viewBox: "0 0 24 24" }, React.createElement("path", { strokeLinecap: "round", strokeLinejoin: "round", strokeWidth: 2, d: "M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" }));
+        const CheckCircle = ({ className }) => React.createElement("svg", { className, fill: "none", stroke: "currentColor", viewBox: "0 0 24 24" }, React.createElement("path", { strokeLinecap: "round", strokeLinejoin: "round", strokeWidth: 2, d: "M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" }));
+        const ArrowRight = ({ className }) => React.createElement("svg", { className, fill: "none", stroke: "currentColor", viewBox: "0 0 24 24" }, React.createElement("path", { strokeLinecap: "round", strokeLinejoin: "round", strokeWidth: 2, d: "M14 5l7 7m0 0l-7 7m7-7H3" }));
+        const Search = ({ className }) => React.createElement("svg", { className, fill: "none", stroke: "currentColor", viewBox: "0 0 24 24" }, React.createElement("path", { strokeLinecap: "round", strokeLinejoin: "round", strokeWidth: 2, d: "M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" }));
+        const Trophy = ({ className }) => React.createElement("svg", { className, fill: "none", stroke: "currentColor", viewBox: "0 0 24 24" }, React.createElement("path", { strokeLinecap: "round", strokeLinejoin: "round", strokeWidth: 2, d: "M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" }));
+        const FlameKindling = ({ className }) => React.createElement("svg", { className, fill: "none", stroke: "currentColor", viewBox: "0 0 24 24" }, React.createElement("path", { strokeLinecap: "round", strokeLinejoin: "round", strokeWidth: 2, d: "M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" }));
+        const ScrollText = ({ className }) => React.createElement("svg", { className, fill: "none", stroke: "currentColor", viewBox: "0 0 24 24" }, React.createElement("path", { strokeLinecap: "round", strokeLinejoin: "round", strokeWidth: 2, d: "M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" }));
+
+        // --- APP DATA ---
+        const SECTIONS_DATA = {
+            intro: {
+                title: "Choose Your Group",
+                icon: Crown,
+                content: {
+                    opening: "In every generation there exist two groups...",
+                    masses: {
+                        title: "The Masses",
+                        description: "For them, the world is chaotic and painful. They live most of their lives knowing something is wrong but not knowing how to fix it. Their battle cry is one of weak mediocrity."
+                    },
+                    elite: {
+                        title: "The Elite - The Alphas",
+                        description: "They understand the universe as an equation. They get it. They are free in all the ways that others are not, because they are free of fear. Everything is in abundance for them."
+                    },
+                    question: "Which group are you a member of? What if you had a choice?"
+                }
+            },
+            social: {
+                title: "Social Basics",
+                icon: Users,
+                subtitle: "Master social dynamics and maintain your value",
+                coreConcepts: [
+                    {
+                        id: 'value-assignment',
+                        title: "Value Assignment",
+                        principle: "You assign value to others in your mind, not based on objective reality",
+                        quote: "You are not a unique snowflake and neither are they",
+                        keyPoints: [
+                            "Start from neutral/higher ground",
+                            "People don't advertise shortcomings like they advertise strengths",
+                            "Everyone used to shit their pants as babies",
+                            "The temperature you pick for yourself is arbitrary"
+                        ],
+                        story: "Thermodynamics Analogy: People are like metal. You can't heat them beyond your temperature, but you can be cooled."
+                    },
+                    {
+                        id: 'tests',
+                        title: "Tests",
+                        principle: "People will test you to gauge your strength",
+                        quote: "Don't be the overly apologetic type: it's annoying",
+                        keyPoints: [
+                            "Don't crumble at first sign of tension",
+                            "Apologize quickly for real mistakes, move on",
+                            "Never apologize for what you didn't do wrong",
+                            "Tests are opportunities to demonstrate strength"
+                        ],
+                        story: "The Beer Test: A girl threw away a guy's beer to see if he'd crumble. He didn't, and they became friends."
+                    },
+                    {
+                        id: 'reality-projection',
+                        title: "Reality Projection",
+                        principle: "The strongest frame always wins",
+                        quote: "Perception is ALWAYS of greater significance than fact",
+                        keyPoints: [
+                            "Project your worldview confidently",
+                            "Choose your reality quickly and commit",
+                            "Sane people question their reality; crazy people don't",
+                            "First to question reality is first to lose it"
+                        ]
+                    }
+                ],
+                methods: [
+                    {
+                        id: 'value-flipping',
+                        title: "Value Flipping",
+                        definition: "Raising your value while lowering theirs",
+                        equation: "The less you seek approval, the more you get it",
+                        examples: [
+                            "That only happens when you are around",
+                            "I have plenty of talent and vision; I just don't care",
+                            "Errors have been made. Others will be blamed"
+                        ],
+                        story: "The Bratty Stepsister Dynamic: Tease, make them smile, show higher value."
+                    },
+                    {
+                        id: 'interrupt',
+                        title: "The Interrupt",
+                        definition: "Derailing thought and reassigning focus",
+                        equation: "Change what they focus on = change how they feel",
+                        examples: [
+                            "Did I just say that? I was distracted by...",
+                            "Did you know corn is called Maize? A-MAZ-ing!",
+                            "Oh look, bright shiny thing over there"
+                        ],
+                        story: "Hypnosis/NLP: You can tap a nose and make someone forget the last 3 minutes by breaking their pattern."
+                    },
+                    {
+                        id: 'perceptual-flexibility',
+                        title: "Perceptual Flexibility",
+                        definition: "If you're the coolest, everything said is positive",
+                        equation: "Assume best interpretation; make them question",
+                        examples: [
+                            "I'm thirsty... → Oh, thank you. Heineken for me please",
+                            "Nice shirt (sarcastic) → I'm glad you like it",
+                            "It's getting late → I'm not going home with you..."
+                        ]
+                    }
+                ]
+            },
+            business: {
+                title: "Business Basics",
+                icon: Briefcase,
+                subtitle: "Professional maneuvering when things go wrong",
+                coreConcepts: [
+                    {
+                        id: 'scoreboard',
+                        title: "The Scoreboard (Money)",
+                        principle: "Money is the precise measurement in business",
+                        quote: "I was selling 'fresh baked chocolate chunk cookies'",
+                        keyPoints: [
+                            "Money is the scoreboard, but human psychology drives it",
+                            "Win over the people, win the game",
+                            "Never forget the human element",
+                            "Create win-win situations always"
+                        ],
+                        story: "The Cookie Story: Author got checks paid faster by bringing fresh chocolate cookies to the accounting department. He wasn't selling equipment; he was selling cookies."
+                    },
+                    {
+                        id: 'feelings-irrelevant',
+                        title: "Your Feelings Are Irrelevant",
+                        principle: "Override emotions with logic to get things done",
+                        quote: "Never tell a client no. Tell them how much it costs",
+                        keyPoints: [
+                            "Control your emotions logically",
+                            "Pain = disagreement with reality",
+                            "Stay profitable, don't let them upset you",
+                            "Charge a 'Pain in my ass' fee for difficult clients"
+                        ]
+                    },
+                    {
+                        id: 'feeling-good-vulnerability',
+                        title: "Feeling Good Exposes Vulnerability",
+                        principle: "Never let happy feelings hurt you. Most vulnerable when smiling.",
+                        quote: "Depression is just anger lacking enthusiasm",
+                        keyPoints: [
+                            "Happy animal on its back = vulnerable",
+                            "Competence & confidence > feeling good",
+                            "Don't give power away by being emotional"
+                        ]
+                    },
+                    {
+                        id: 'perspective',
+                        title: "Perspective",
+                        principle: "Your perspective defines problem-solving",
+                        quote: "YOUR FEELINGS ARE IRRELEVANT TO THE PROCESS",
+                        keyPoints: [
+                            "Focus without emotion = clear path",
+                            "See from their reality, not yours",
+                            "How will they tell the story?",
+                            "Use the Five Senses Method: What did they see/hear?"
+                        ],
+                        story: "The Jet Salesman: Spilled coffee on a $10M client. Didn't panic. Client didn't care about coffee, only the deal."
+                    }
+                ],
+                methods: [
+                    {
+                        id: 'value-perception',
+                        title: "Value is Perception",
+                        definition: "Everything in business is negotiable",
+                        equation: "Perception > Fact. Hold your reality, stay emotionless",
+                        examples: [
+                            "Electronics store: 'My purchasing policy' vs their sign",
+                            "Vegas beer: 'Selling money' for a car",
+                            "Job interviews: balanced value, not asking for favors"
+                        ]
+                    },
+                    {
+                        id: 'interrupt-business',
+                        title: "The Interrupt (Business)",
+                        definition: "Shift focus to bigger picture or smaller details",
+                        equation: "Don't fall into their reality of the problem",
+                        examples: [
+                            "Go UP to bigger picture or DOWN to details",
+                            "Act like a big company to become a big company",
+                            "Succeeding is the only revenge that doesn't waste energy"
+                        ],
+                        story: "Gordon's Gym: Interrupted mockery by focusing purely on the workout. Eventually, the mockers taught him."
+                    },
+                    {
+                        id: 'gaps-understanding',
+                        title: "Gaps of Understanding",
+                        definition: "When a gap exists, err on the positive side. Assume the sale.",
+                        equation: "Lazy/uncertain yield to those in state of action",
+                        examples: [
+                            "Client: 'I'll review tomorrow' → You: 'Perfect, I'll pick up signed docs at 10'",
+                            "Assume the best interpretation that moves the deal forward",
+                            "Use the power of suggestion"
+                        ]
+                    }
+                ]
+            },
+            power: {
+                title: "Power Basics",
+                icon: Crown,
+                subtitle: "Money, Women, and Power hierarchy",
+                coreConcepts: [
+                    {
+                        id: 'wrong-order',
+                        title: "The Masses Are Wrong",
+                        principle: "Money → Women → Power is BACKWARDS",
+                        quote: "99% chase money first and don't have it. Methods are flawed.",
+                        keyPoints: [
+                            "CORRECT ORDER: Power → Money → Women",
+                            "Jason's mistake: thinking car gets the woman",
+                            "Reality: Inner power gets both car AND woman",
+                            "Cause and effect are backwards in most minds"
+                        ]
+                    },
+                    {
+                        id: 'external-validation',
+                        title: "External Validation Trap",
+                        principle: "If you have nothing, you are nothing? WRONG.",
+                        quote: "It takes power to make money.",
+                        keyPoints: [
+                            "Possessions make weak men feel powerful",
+                            "Lose the items = power vanishes",
+                            "Women are attracted to the FEELING of power, not the object"
+                        ],
+                        story: "Corner Office: Give a guy a suit and office, he feels powerful. Put him in a swimsuit, he loses it. True power works in the swimsuit."
+                    },
+                    {
+                        id: 'ultimate-truth',
+                        title: "ALL POWER IS A GIFT FROM THE WEAK",
+                        principle: "Nothing prevents you from having power except yourself",
+                        quote: "It's 100% in your head. All power is not giving it away.",
+                        keyPoints: [
+                            "No person, object, or reality prevents power",
+                            "There's no 'gaining' power, only 'not giving it away'",
+                            "You are your own worst enemy",
+                            "This is the most difficult and empowering concept"
+                        ]
+                    },
+                    {
+                        id: 'money-before-power',
+                        title: "Money Before Power = Disaster",
+                        principle: "Like handing a cure for cancer to a 2-year-old",
+                        quote: "A fool and his money are easily parted",
+                        keyPoints: [
+                            "Money is just a tool",
+                            "Give money to an unhappy person -> they buy more stress",
+                            "Samurai Sword Analogy: Baby with a sword can't use it. Power is the hand that holds the sword."
+                        ]
+                    },
+                    {
+                        id: 'money-smokescreen',
+                        title: "The Money Smokescreen",
+                        principle: "People forget what they wanted the money FOR",
+                        quote: "Seek the hole, not the drill.",
+                        keyPoints: [
+                            "Don't focus on the tool (money), focus on the result",
+                            "Neighbors in Newport Beach: Worked so hard for houses they never enjoyed",
+                            "Europe Trip: Went for free by being the tour guide"
+                        ]
+                    },
+                    {
+                        id: 'magicians-bank-account',
+                        title: "The Magician's Bank Account",
+                        principle: "Wealthy people don't care about OWNING, they care about CONTROLLING.",
+                        quote: "It's just like magic.",
+                        keyPoints: [
+                            "Money is just points in a game (Monopoly money)",
+                            "Cult leaders have no money but all the power",
+                            "When you have power, people volunteer their money to you"
+                        ]
+                    },
+                    {
+                        id: 'women-prevent-money',
+                        title: "How Women Prevent Money",
+                        principle: "Nothing prevents money accumulation like a woman",
+                        quote: "Money spent on women is NEVER investment, always expense",
+                        keyPoints: [
+                            "Don't get serious until empire foundation built",
+                            "Women consume: money, time, emotional energy",
+                            "Practice with many, commit to none yet"
+                        ],
+                        story: "Larry & Doug: Larry got a girlfriend, Doug built a business. 1 year later, Larry is dumped and broke. Doug is rich and taking Larry's ex to Spain."
+                    },
+                    {
+                        id: 'cash-vagina',
+                        title: "Disconnecting Cash From Vagina",
+                        principle: "You can't buy desire. Money only 'rents' women.",
+                        quote: "Women won't follow YOU, they'll follow the MONEY.",
+                        keyPoints: [
+                            "Sex is natural; money makes it unnatural",
+                            "True possession comes from power",
+                            "Stop bribing friends to go to the amusement park"
+                        ],
+                        story: "Gwen & Enrique: She approached him because of his power. He spent $0 and she begged to cook for him. That is what men actually want."
+                    },
+                    {
+                        id: 'tobification',
+                        title: "The Tobification Problem",
+                        principle: "Social conditioning made you give power away",
+                        quote: "You are a real man, conditioned like an elephant",
+                        keyPoints: [
+                            "Kunta Kinte became Toby through whippings",
+                            "Baby elephant learns stake won't move, adult never tries",
+                            "Say 'I'm Kunta Kinte' not 'I'm Toby'",
+                            "Ignore tension and pull yourself free"
+                        ]
+                    },
+                    {
+                        id: 'dealing-with-fear',
+                        title: "Dealing With Fear",
+                        principle: "Fear makes us give power away.",
+                        quote: "Just do it!",
+                        keyPoints: [
+                            "Category 1: High Physical Risk (Lions)",
+                            "Category 2: High Financial Cost (Sharks)",
+                            "Category 3: EVERYTHING ELSE (The focus)",
+                            "Most fears are Category 3: No real risk, just ego."
+                        ]
+                    },
+                    {
+                        id: 'ego-problem',
+                        title: "The Ego Problem",
+                        principle: "Ego is nothing more than fear of being weak",
+                        quote: "Your ego is your enemy.",
+                        keyPoints: [
+                            "Do not be afraid to be weak",
+                            "Never be too proud to become strong",
+                            "Be like Keyser Soze"
+                        ]
+                    }
+                ]
+            }
+        };
+
+        const INSIGHTS = [
+            { quote: "ALL POWER IS A GIFT FROM THE WEAK", author: "Power Basics" },
+            { quote: "Perception is ALWAYS of greater significance than fact", author: "Social Basics" },
+            { quote: "The stronger reality always wins", author: "Business Basics" },
+            { quote: "Your feelings are irrelevant to the process", author: "Business Basics" },
+            { quote: "You are not a unique snowflake and neither are they", author: "Social Basics" },
+            { quote: "Money moves toward the most powerful person in the room", author: "Power Basics" },
+            { quote: "Seek the hole, not the drill", author: "Business Basics" }
+        ];
+
+        // --- COMPONENTS ---
+
+        const DominationBasicsApp = () => {
+            const [activeSection, setActiveSection] = useState('intro');
+            const [searchQuery, setSearchQuery] = useState('');
+            const [completedLessons, setCompletedLessons] = useState(new Set());
+            const [dailyInsight, setDailyInsight] = useState(null);
+
+            useEffect(() => {
+                const dayOfYear = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0)) / 86400000);
+                setDailyInsight(INSIGHTS[dayOfYear % INSIGHTS.length]);
+            }, []);
+
+            const toggleLesson = (lessonId) => {
+                setCompletedLessons(prev => {
+                    const newSet = new Set(prev);
+                    if (newSet.has(lessonId)) {
+                        newSet.delete(lessonId);
+                    } else {
+                        newSet.add(lessonId);
+                    }
+                    return newSet;
+                });
+            };
+
+            const completionPercentage = () => {
+                const totalLessons = Object.values(SECTIONS_DATA).reduce((acc, section) => {
+                    if (section.coreConcepts) acc += section.coreConcepts.length;
+                    if (section.methods) acc += section.methods.length;
+                    return acc;
+                }, 0);
+                return totalLessons > 0 ? Math.round((completedLessons.size / totalLessons) * 100) : 0;
+            };
+
+            // Search Logic
+            const filteredContent = useMemo(() => {
+                if (!searchQuery.trim()) return null;
+                
+                const query = searchQuery.toLowerCase();
+                const results = [];
+
+                Object.entries(SECTIONS_DATA).forEach(([secKey, section]) => {
+                    if (secKey === 'intro') return;
+
+                    // Search Concepts
+                    section.coreConcepts?.forEach(concept => {
+                        if (
+                            concept.title.toLowerCase().includes(query) ||
+                            concept.principle.toLowerCase().includes(query) ||
+                            concept.quote.toLowerCase().includes(query) ||
+                            (concept.story && concept.story.toLowerCase().includes(query))
+                        ) {
+                            results.push({ ...concept, type: 'Concept', section: section.title, sectionKey: secKey });
+                        }
+                    });
+
+                    // Search Methods
+                    section.methods?.forEach(method => {
+                        if (
+                            method.title.toLowerCase().includes(query) ||
+                            method.definition.toLowerCase().includes(query) ||
+                            (method.story && method.story.toLowerCase().includes(query))
+                        ) {
+                            results.push({ ...method, type: 'Method', section: section.title, sectionKey: secKey });
+                        }
+                    });
+                });
+                return results;
+            }, [searchQuery]);
+
+            const renderCard = (item, type, sectionKey) => (
+                React.createElement('div', {
+                    key: item.id,
+                    className: `bg-zinc-900 border border-zinc-800 rounded-2xl p-6 hover:border-${type === 'Method' ? 'amber' : 'red'}-900/50 transition-all hover-lift relative overflow-hidden group`
+                },
+                    // Subtle background indicator
+                    React.createElement('div', { className: `absolute top-0 right-0 p-2 opacity-10 group-hover:opacity-20 transition-opacity` },
+                         type === 'Method' 
+                            ? React.createElement(FlameKindling, { className: "w-16 h-16 text-amber-500" })
+                            : React.createElement(Crown, { className: "w-16 h-16 text-red-500" })
+                    ),
+                    
+                    React.createElement('div', { className: 'flex items-start justify-between mb-4 relative z-10' },
+                        React.createElement('div', null,
+                             // Breadcrumb for search results
+                            searchQuery && React.createElement('span', { className: 'text-xs font-mono text-zinc-500 mb-1 block uppercase' }, `${item.section} • ${type}`),
+                            React.createElement('h4', { className: 'text-xl font-black text-zinc-50 heading-impact' }, item.title)
+                        ),
+                        React.createElement('button', {
+                            onClick: () => toggleLesson(item.id),
+                            className: `p-2 rounded-lg transition-all ${
+                                completedLessons.has(item.id)
+                                    ? 'bg-green-900/30 text-green-500 border border-green-900'
+                                    : 'bg-zinc-800 text-zinc-500 hover:bg-zinc-700 hover:text-zinc-300'
+                            }`
+                        },
+                            React.createElement(CheckCircle, { className: 'w-6 h-6' })
+                        )
+                    ),
+                    
+                    // Main content area
+                    item.principle && React.createElement('div', { className: 'bg-red-950/10 border-l-2 border-red-800 p-3 mb-4' },
+                        React.createElement('p', { className: 'text-xs font-bold text-red-500 mb-1 uppercase tracking-wide' }, 'Principle'),
+                        React.createElement('p', { className: 'font-medium text-zinc-200' }, item.principle)
+                    ),
+                    
+                    item.definition && React.createElement('div', { className: 'bg-amber-950/10 border-l-2 border-amber-800 p-3 mb-4' },
+                        React.createElement('p', { className: 'text-xs font-bold text-amber-500 mb-1 uppercase tracking-wide' }, 'Definition'),
+                        React.createElement('p', { className: 'font-medium text-zinc-200' }, item.definition)
+                    ),
+
+                    item.equation && React.createElement('div', { className: 'bg-zinc-950 rounded-lg p-3 mb-4 font-mono text-sm border border-zinc-800' },
+                        React.createElement('span', { className: 'text-green-500' }, '> '),
+                        React.createElement('span', { className: 'text-zinc-300' }, item.equation)
+                    ),
+                    
+                    item.quote && React.createElement('div', { className: 'mb-4' },
+                         React.createElement('p', { className: 'italic text-zinc-400 text-sm border-l-2 border-zinc-700 pl-3' }, '"' + item.quote + '"')
+                    ),
+                    
+                    item.story && React.createElement('div', { className: 'mb-4 bg-zinc-800/30 p-3 rounded-lg' },
+                         React.createElement('div', { className: 'flex items-center gap-2 mb-1' },
+                            React.createElement(ScrollText, { className: "w-3 h-3 text-zinc-500" }),
+                            React.createElement('p', { className: 'text-xs font-bold text-zinc-500 uppercase' }, 'Story / Context')
+                         ),
+                         React.createElement('p', { className: 'text-sm text-zinc-400 leading-relaxed' }, item.story)
+                    ),
+
+                    (item.keyPoints || item.examples) && React.createElement('div', { className: 'space-y-2 border-t border-zinc-800 pt-3' },
+                        (item.keyPoints || item.examples).slice(0, 3).map((point, i) =>
+                            React.createElement('div', { key: i, className: 'flex items-start gap-2 text-zinc-400 text-sm' },
+                                React.createElement('span', { className: `mt-1.5 w-1 h-1 rounded-full ${type === 'Method' ? 'bg-amber-500' : 'bg-red-500'}` }),
+                                React.createElement('span', null, point)
+                            )
+                        )
+                    )
+                )
+            );
+
+            return React.createElement('div', { className: 'min-h-screen flex flex-col font-sans selection:bg-red-900 selection:text-white' },
+                // Header
+                React.createElement('header', { className: 'border-b border-zinc-800 bg-zinc-950/90 backdrop-blur-xl sticky top-0 z-50' },
+                    React.createElement('div', { className: 'max-w-7xl mx-auto px-6 py-6' },
+                        React.createElement('div', { className: 'flex flex-col md:flex-row md:items-center justify-between gap-4' },
+                            React.createElement('div', { className: 'flex items-center gap-4 cursor-pointer', onClick: () => { setActiveSection('intro'); setSearchQuery(''); } },
+                                React.createElement(Crown, { className: 'w-10 h-10 text-red-600' }),
+                                React.createElement('div', null,
+                                    React.createElement('h1', { className: 'text-4xl font-black tracking-tight text-zinc-50 heading-impact leading-none' }, 'DOMINATION BASICS'),
+                                    React.createElement('p', { className: 'text-xs text-red-600 font-bold tracking-widest uppercase mt-1' }, 'Secrets of the Alpha Male')
+                                )
+                            ),
+                            React.createElement('div', { className: 'flex items-center gap-3' },
+                                React.createElement('div', { className: 'flex items-center gap-2 bg-zinc-900 border border-zinc-800 px-4 py-2 rounded-full' },
+                                    React.createElement(Trophy, { className: 'w-4 h-4 text-amber-500' }),
+                                    React.createElement('span', { className: 'text-sm font-bold text-zinc-100' }, completionPercentage() + '%'),
+                                )
+                            )
+                        ),
+                        // Search
+                        React.createElement('div', { className: 'mt-6 relative group' },
+                            React.createElement(Search, { className: 'absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-zinc-500 group-focus-within:text-red-500 transition-colors' }),
+                            React.createElement('input', {
+                                type: 'text',
+                                placeholder: 'Search concepts, stories, protocols...',
+                                value: searchQuery,
+                                onChange: (e) => setSearchQuery(e.target.value),
+                                className: 'w-full bg-zinc-900/50 border border-zinc-800 rounded-xl pl-12 pr-4 py-4 text-zinc-100 placeholder-zinc-600 focus:outline-none focus:border-red-900 focus:bg-zinc-900 focus:ring-1 focus:ring-red-900 transition-all'
+                            })
+                        )
+                    )
+                ),
+
+                // Main Content
+                React.createElement('main', { className: 'flex-1 max-w-7xl mx-auto px-6 py-12 w-full' },
+                    
+                    // Daily Insight (Only show if not searching)
+                    !searchQuery && dailyInsight && React.createElement('div', { className: 'mb-12 bg-gradient-to-r from-red-950/20 to-transparent border-l-4 border-red-800 rounded-r-2xl p-8 animate-fade-in' },
+                        React.createElement('div', { className: 'flex items-start gap-4' },
+                            React.createElement(FlameKindling, { className: 'w-8 h-8 text-red-600 flex-shrink-0 mt-1' }),
+                            React.createElement('div', { className: 'flex-1' },
+                                React.createElement('h3', { className: 'text-xs font-bold text-red-500 uppercase tracking-wider mb-2' }, "Daily Protocol"),
+                                React.createElement('p', { className: 'text-2xl md:text-3xl font-black text-zinc-50 mb-3 leading-tight heading-impact' }, '"' + dailyInsight.quote + '"'),
+                                React.createElement('p', { className: 'text-sm text-zinc-500 font-mono' }, '— ' + dailyInsight.author)
+                            )
+                        )
+                    ),
+
+                    // Navigation Tabs (Only show if not searching)
+                    !searchQuery && React.createElement('div', { className: 'grid grid-cols-2 lg:grid-cols-4 gap-4 mb-12' },
+                        Object.entries(SECTIONS_DATA).map(([key, section]) => {
+                            const Icon = section.icon;
+                            const isActive = activeSection === key;
+                            return React.createElement('button', {
+                                key: key,
+                                onClick: () => setActiveSection(key),
+                                className: `group relative p-6 rounded-xl transition-all duration-300 border text-left flex flex-col justify-between h-32 ${
+                                    isActive
+                                        ? 'bg-red-600 border-red-500 shadow-[0_0_30px_-10px_rgba(220,38,38,0.5)]'
+                                        : 'bg-zinc-900 border-zinc-800 hover:bg-zinc-800 hover:border-zinc-700'
+                                }`
+                            },
+                                React.createElement(Icon, { className: `w-8 h-8 ${isActive ? 'text-white' : 'text-zinc-500 group-hover:text-red-500'} transition-colors` }),
+                                React.createElement('div', null,
+                                    React.createElement('h3', { className: `font-black text-xl heading-impact uppercase ${isActive ? 'text-white' : 'text-zinc-100'}` }, section.title),
+                                    key !== 'intro' && React.createElement('div', { className: `h-1 w-8 mt-2 rounded-full ${isActive ? 'bg-white/50' : 'bg-zinc-700 group-hover:bg-red-500/50'} transition-colors` })
+                                )
+                            );
+                        })
+                    ),
+
+                    // SEARCH RESULTS VIEW
+                    searchQuery ? React.createElement('div', { className: 'space-y-8 animate-fade-in' },
+                        React.createElement('h2', { className: 'text-2xl font-black text-zinc-400 heading-impact' }, 
+                            `Found ${filteredContent.length} result${filteredContent.length !== 1 ? 's' : ''} for "${searchQuery}"`
+                        ),
+                        React.createElement('div', { className: 'grid md:grid-cols-2 lg:grid-cols-3 gap-6' },
+                            filteredContent.map(item => renderCard(item, item.type, item.sectionKey))
+                        ),
+                        filteredContent.length === 0 && React.createElement('div', { className: 'text-center py-20 bg-zinc-900/50 rounded-2xl border border-zinc-800 border-dashed' },
+                            React.createElement('p', { className: 'text-zinc-500' }, "No matching concepts found. Try a different keyword.")
+                        )
+                    ) 
+                    : 
+                    // STANDARD VIEW
+                    React.createElement('div', { className: 'space-y-12 animate-fade-in' },
+                        
+                        // INTRO SECTION
+                        activeSection === 'intro' && React.createElement('div', { className: 'space-y-12' },
+                            React.createElement('div', { className: 'text-center py-12' },
+                                React.createElement('h2', { className: 'text-5xl md:text-7xl font-black mb-6 text-zinc-50 heading-impact leading-tight' }, SECTIONS_DATA.intro.content.opening)
+                            ),
+                            React.createElement('div', { className: 'grid md:grid-cols-2 gap-8' },
+                                React.createElement('div', { className: 'bg-zinc-900 border border-zinc-800 rounded-2xl p-8 hover:bg-zinc-900/80 transition-colors' },
+                                    React.createElement('div', { className: 'w-12 h-1 bg-zinc-700 mb-6' }),
+                                    React.createElement('h3', { className: 'text-3xl font-black text-zinc-300 mb-4 heading-impact' }, SECTIONS_DATA.intro.content.masses.title),
+                                    React.createElement('p', { className: 'text-zinc-400 leading-relaxed text-lg' }, SECTIONS_DATA.intro.content.masses.description)
+                                ),
+                                React.createElement('div', { className: 'bg-gradient-to-br from-red-950/20 to-black border border-red-900/30 rounded-2xl p-8 relative overflow-hidden group hover:border-red-600/50 transition-colors' },
+                                    React.createElement('div', { className: 'absolute top-0 right-0 p-8 opacity-10' }, React.createElement(Crown, { className: 'w-32 h-32' })),
+                                    React.createElement('div', { className: 'w-12 h-1 bg-red-600 mb-6 relative z-10' }),
+                                    React.createElement('h3', { className: 'text-3xl font-black text-red-500 mb-4 heading-impact relative z-10' }, SECTIONS_DATA.intro.content.elite.title),
+                                    React.createElement('p', { className: 'text-zinc-300 leading-relaxed text-lg relative z-10' }, SECTIONS_DATA.intro.content.elite.description)
+                                )
+                            ),
+                            React.createElement('div', { className: 'text-center py-12' },
+                                React.createElement('p', { className: 'text-2xl font-bold text-zinc-50 mb-8 font-mono' }, SECTIONS_DATA.intro.content.question),
+                                React.createElement('button', {
+                                    onClick: () => setActiveSection('social'),
+                                    className: 'group bg-white text-black font-black px-10 py-5 rounded-xl hover:bg-red-600 hover:text-white transition-all duration-300 shadow-xl inline-flex items-center gap-3 text-xl tracking-wide uppercase'
+                                },
+                                    'Begin The Training',
+                                    React.createElement(ArrowRight, { className: 'w-6 h-6 group-hover:translate-x-1 transition-transform' })
+                                )
+                            )
+                        ),
+
+                        // CONTENT SECTIONS
+                        activeSection !== 'intro' && SECTIONS_DATA[activeSection] && React.createElement('div', { className: 'space-y-12' },
+                            // Section Header
+                            React.createElement('div', { className: 'flex items-end justify-between border-b border-zinc-800 pb-6' },
+                                React.createElement('div', null,
+                                    React.createElement('h2', { className: 'text-5xl font-black text-zinc-50 heading-impact mb-2' }, SECTIONS_DATA[activeSection].title),
+                                    React.createElement('p', { className: 'text-zinc-400 text-lg' }, SECTIONS_DATA[activeSection].subtitle)
+                                ),
+                                React.createElement(SECTIONS_DATA[activeSection].icon, { className: 'hidden md:block w-16 h-16 text-zinc-800' })
+                            ),
+
+                            // Core Concepts
+                            SECTIONS_DATA[activeSection].coreConcepts && React.createElement('div', { className: 'space-y-6' },
+                                React.createElement('div', { className: 'flex items-center gap-3 mb-2' },
+                                    React.createElement('div', { className: 'h-px flex-1 bg-zinc-800' }),
+                                    React.createElement('h3', { className: 'text-sm font-bold text-red-500 uppercase tracking-widest' }, 'Core Principles'),
+                                    React.createElement('div', { className: 'h-px flex-1 bg-zinc-800' }),
+                                ),
+                                React.createElement('div', { className: 'grid md:grid-cols-2 lg:grid-cols-3 gap-6' },
+                                    SECTIONS_DATA[activeSection].coreConcepts.map((concept) => renderCard(concept, 'Concept', activeSection))
+                                )
+                            ),
+
+                            // Methods
+                            SECTIONS_DATA[activeSection].methods && React.createElement('div', { className: 'space-y-6 pt-8' },
+                                React.createElement('div', { className: 'flex items-center gap-3 mb-2' },
+                                    React.createElement('div', { className: 'h-px flex-1 bg-zinc-800' }),
+                                    React.createElement('h3', { className: 'text-sm font-bold text-amber-500 uppercase tracking-widest' }, 'Methods & Protocols'),
+                                    React.createElement('div', { className: 'h-px flex-1 bg-zinc-800' }),
+                                ),
+                                React.createElement('div', { className: 'grid md:grid-cols-2 lg:grid-cols-3 gap-6' },
+                                    SECTIONS_DATA[activeSection].methods.map((method) => renderCard(method, 'Method', activeSection))
+                                )
+                            )
+                        )
+                    )
+                ),
+
+                // Footer
+                React.createElement('footer', { className: 'border-t border-zinc-800 bg-zinc-950 mt-auto' },
+                    React.createElement('div', { className: 'max-w-7xl mx-auto px-6 py-12' },
+                        React.createElement('div', { className: 'flex flex-col md:flex-row items-center justify-between gap-6 opacity-60 hover:opacity-100 transition-opacity' },
+                            React.createElement('div', { className: 'flex items-center gap-3' },
+                                React.createElement(Crown, { className: 'w-6 h-6 text-zinc-500' }),
+                                React.createElement('div', null,
+                                    React.createElement('p', { className: 'text-sm text-zinc-300 font-bold uppercase tracking-wider' }, 'Domination Basics'),
+                                    React.createElement('p', { className: 'text-xs text-zinc-500' }, 'Based on the work of Drawk Kwast')
+                                )
+                            ),
+                            React.createElement('p', { className: 'text-sm text-zinc-500 italic text-center md:text-right max-w-md' }, '"I have paid the price to learn what others will never know and gain what others will never have."')
+                        )
+                    )
+                )
+            );
+        };
+
+        const root = createRoot(document.getElementById('app'));
+        root.render(React.createElement(DominationBasicsApp));
+    </script>
+</body>
+</html>
